@@ -1456,3 +1456,4 @@ body.on-landing .site-foot { display: none; }
 @keyframes appBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes emgGlow { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 14px color-mix(in srgb, var(--bad) 50%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .cg-ic, .rail-panel .common-list > li, .common-page .app-ic, .common-page .emg-num { animation: none !important; } }
+.rail-i.done .rail-ck { display: none !important; }

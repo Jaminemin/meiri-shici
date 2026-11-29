@@ -22,7 +22,7 @@ export function railHtml({ title = '', sub = '', items, active, doneCount = 0, a
           (it, i) => `<button type="button" role="tab" class="rail-i${it.key === active ? ' on' : ''}${it.done ? ' done' : ''}${it.locked ? ' lock' : ''}" ${attr}="${esc(it.go || it.key)}" data-key="${esc(it.key)}" aria-selected="${it.key === active}" style="--i:${i}">
           <span class="rail-ic" aria-hidden="true">${it.icon}</span>
           <span class="rail-tx"><b>${esc(it.label)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>
-          <span class="rail-ck" aria-hidden="true">${it.locked ? '🔒' : '✓'}</span>
+          <span class="rail-ck" aria-hidden="true">${it.locked ? '🔒' : ''}</span>
         </button>`,
         )
         .join('')}
