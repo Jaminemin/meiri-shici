@@ -121,7 +121,7 @@ function previewClass(app, d) {
         <p>🎯 ${esc(W.goal)}</p></div>
     </div>
     <div class="rail-shell">
-      ${railHtml({ title: `${W.week}주차 맛보기`, sub: W.titleZh, items, active: 'goal', doneCount: 1, label: '둘러본 단계', foot })}
+      ${railHtml({ title: `${W.week}주차 맛보기`, sub: W.titleZh, items, active: 'goal', track: false, foot })}
       <div class="rail-body">
         ${panel('goal', P.goal)}
         ${panel('plan', P.plan)}
@@ -140,7 +140,7 @@ function previewClass(app, d) {
   bindExGrids(app);
   drawWords(app, W.words || []);
   app.querySelectorAll('.cw-goal-zh').forEach((h) => writeIn(h, { delay: 0.2, step: 0.25 }));
-  mountRail(shell, { keys: items });
+  mountRail(shell, { keys: items, track: false });
 }
 
 // 맛보기 단어: 뜻 가리기와 외웠어요 표시 (저장하지 않고 화면에서만 기억)
