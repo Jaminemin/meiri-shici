@@ -1,6 +1,6 @@
 // 사용자 대시보드, 15주 과정, 내 작문
 import { hasHub, renderHub } from './hub.js';
-import { esc, get, post, fmtDate, ago, toast } from './core.js';
+import { esc, get, post, fmtDate, ago, toast, curCourse } from './core.js';
 import { feedbackHtml } from './fb.js';
 import { coverHtml } from './cover.js';
 
@@ -159,7 +159,7 @@ export function coursePicker(courses, current) {
 }
 
 export async function renderHome(app, ctx = {}) {
-  const course = ctx.course || '';
+  const course = ctx.course || curCourse();
   app.innerHTML = '<div class="page"><div class="empty">불러오는 중…</div></div>';
   const d = await get(`/api/dashboard${course ? `?course=${encodeURIComponent(course)}` : ''}`);
   const cls = d.course?.format === 'class';
@@ -211,7 +211,12 @@ export async function renderHome(app, ctx = {}) {
 
 export async function renderCourse(app) {
   app.innerHTML = '<div class="page"><div class="empty">불러오는 중…</div></div>';
-  const [d, ci] = await Promise.all([get('/api/dashboard'), get('/api/course-info')]);
+  const ck = curCourse();
+  if (ck !== 'shortform') {
+    const dd = await get(`/api/dashboard?course=${encodeURIComponent(ck)}`);
+    if (!dd.notReady && hasHub(dd.course)) return renderHub(app, dd.course, { weeks: dd.weeks, picker: coursePicker(dd.courses, dd.course.key), signedIn: true, current: dd.current });
+  }
+  const [d, ci] = await Promise.all([get('/api/dashboard?course=shortform'), get('/api/course-info')]);
   if (d.course?.format !== 'class') {
     app.innerHTML = `<div class="page"><div class="page-head"><div><h1>수업</h1></div></div>${weekCards(d.weeks, d.current.gid)}</div>`;
     return;

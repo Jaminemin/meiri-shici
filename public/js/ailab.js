@@ -1,5 +1,5 @@
 // AI 실습: 허브 · ① AI 댓글 연습 · ② 유행어 해독기 · 내 단어장(퀴즈)
-import { esc, get, post, del, toast, ago, speak, confirmBox } from './core.js';
+import { esc, get, post, del, toast, ago, speak, confirmBox, curCourse } from './core.js';
 
 const VERDICT = { good: ['✅', '자연스러워요'], fix: ['✏️', '조금만 고치면 돼요'], rewrite: ['🔄', '다시 써 보면 좋아요'] };
 const say = (zh) => (zh ? `<button class="speak" data-speak="${esc(zh)}" aria-label="듣기">🔊</button>` : '');
@@ -12,16 +12,49 @@ function back(href = '#/lab', label = 'AI 실습') {
 }
 
 // ---------------- 허브 ----------------
+// 과목마다 AI 실습 카드와 설명을 다르게 보여 준다
+const LAB = {
+  shortform: {
+    tag: '',
+    intro: '책으로는 할 수 없는 연습이에요. 내가 쓴 중국어에 AI가 중국 네티즌처럼 반응하고, 내가 본 진짜 중국어를 풀어 줘요.',
+    cards: [
+      ['#/comments', '💬', 'AI 댓글 연습', '숏폼 게시물에 중국어로 댓글을 달면, AI가 중국 네티즌이 되어 답글을 달고 자연스러운 말투로 고쳐 줘요.', '댓글 달기 →'],
+      ['#/decode', '🔍', '유행어 해독기', '도우인·샤오훙슈에서 본 댓글·자막을 붙여 넣으면 진짜 뜻과 말투를 풀어 줘요.', '해독하기 →'],
+      ['#/mywords', '📒', '내 단어장', '해독기에서 저장한 표현을 모아 보고, 나만의 퀴즈로 외워요.', '단어장 열기 →'],
+      ['#/talk', '🤖', 'AI 회화', '주차별 상황에서 AI가 중국인 역할을 맡아 대화해요.', '대화하기 →'],
+    ],
+  },
+  job: {
+    tag: '💼 취업 중국어',
+    intro: '취업 준비에 맞춘 AI 연습이에요. 면접 답변과 업무 문서를 AI가 첨삭하고, 업무 현장에서 본 중국어를 풀어 줘요.',
+    cards: [
+      ['#/home/job', '🧑‍💼', '면접 답변 첨삭', '면접 주차(7~9주) 과제에 자기소개·지원 동기 답변을 써서 내면 AI가 첨삭해 줘요.', '주차 과제로 가기 →'],
+      ['#/decode', '🔍', '업무 중국어 해독기', '업무 이메일·공지·채용 공고에서 본 중국어를 붙여 넣으면 뜻과 격식 수준을 풀어 줘요.', '해독하기 →'],
+      ['#/writings', '✏️', '내 작문 · AI 첨삭 기록', '이메일·자기소개서 등 지금까지 받은 AI 첨삭을 모아 봐요.', '기록 보기 →'],
+      ['#/mywords', '📒', '내 단어장', '해독기에서 저장한 비즈니스·면접 표현을 모아 보고 퀴즈로 외워요.', '단어장 열기 →'],
+    ],
+  },
+  media: {
+    tag: '📺 미디어 중국어',
+    intro: '광고·뉴스·영화·드라마·예능 속 중국어를 AI와 함께 풀어 보는 연습이에요.',
+    cards: [
+      ['#/decode', '🔍', '자막·문구 해독기', '광고 문구, 뉴스 제목, 드라마·예능 자막을 붙여 넣으면 뜻과 말투, 숨은 말놀이를 풀어 줘요.', '해독하기 →'],
+      ['#/comments', '💬', 'AI 댓글 연습', '내가 본 영상·기사에 중국어로 댓글을 달면, AI가 중국 시청자가 되어 답글을 달고 고쳐 줘요.', '댓글 달기 →'],
+      ['#/writings', '✏️', '내 작문 · AI 첨삭 기록', '리뷰·요약·광고 문구 과제에서 받은 AI 첨삭을 모아 봐요.', '기록 보기 →'],
+      ['#/mywords', '📒', '내 단어장', '해독기에서 저장한 표현을 모아 보고 퀴즈로 외워요.', '단어장 열기 →'],
+    ],
+  },
+};
 export async function renderLab(app) {
   loading(app);
   const d = await get('/api/lab');
+  const L = LAB[curCourse()] || LAB.shortform;
+  const card = ([href, ico, title, desc, go]) => `<a class="card lab-card" href="${href}"><span class="lab-ico">${ico}</span><h3>${title}</h3><p class="muted">${desc}</p><span class="track-go">${go}</span></a>`;
+  const wordsBadge = ` <span class="badge accent">${d.wordCount}개</span>`;
   app.innerHTML = `<div class="page">
-    <div class="page-head"><div><h1>✨ AI 실습</h1><p>책으로는 할 수 없는 연습이에요. 내가 쓴 중국어에 AI가 중국 네티즌처럼 반응하고, 내가 본 진짜 중국어를 풀어 줘요.</p></div></div>
+    <div class="page-head"><div>${L.tag ? `<div class="ai-label">${L.tag}</div>` : ''}<h1>✨ AI 실습</h1><p>${L.intro}</p></div></div>
     <div class="lab-grid">
-      <a class="card lab-card" href="#/comments"><span class="lab-ico">💬</span><h3>AI 댓글 연습</h3><p class="muted">숏폼 게시물에 중국어로 댓글을 달면, AI가 중국 네티즌이 되어 답글을 달고 자연스러운 말투로 고쳐 줘요.</p><span class="track-go">댓글 달기 →</span></a>
-      <a class="card lab-card" href="#/decode"><span class="lab-ico">🔍</span><h3>유행어 해독기</h3><p class="muted">도우인·샤오훙슈에서 본 댓글·자막을 붙여 넣으면 진짜 뜻과 말투를 풀어 줘요.</p><span class="track-go">해독하기 →</span></a>
-      <a class="card lab-card" href="#/mywords"><span class="lab-ico">📒</span><h3>내 단어장 <span class="badge accent">${d.wordCount}개</span></h3><p class="muted">해독기에서 저장한 표현을 모아 보고, 나만의 퀴즈로 외워요.</p><span class="track-go">단어장 보기 →</span></a>
-      <a class="card lab-card" href="#/talk"><span class="lab-ico">🤖</span><h3>AI 회화</h3><p class="muted">주차별 상황에서 AI가 중국인 역할을 맡아 대화해요.</p><span class="track-go">대화하기 →</span></a>
+      ${L.cards.map((c) => card(c[0] === '#/mywords' ? [c[0], c[1], c[2] + wordsBadge, c[3], c[4]] : c)).join('')}
     </div>
     ${d.posts.length ? `<div class="section-title">댓글 연습 기록</div><div class="card">${d.posts.map((p) => `<a class="row between talk-past" href="#/comments/${p.id}"><span class="zh">${p.week ? `<span class="badge">${p.week}주차</span> ` : ''}${esc(p.preview)}</span><span class="muted" style="font-size:13px">댓글 ${p.n} · ${ago(p.created_at)}</span></a>`).join('')}</div>` : ''}
     ${d.decodes.length ? `<div class="section-title">최근 해독</div><div class="card">${d.decodes.map((x) => `<a class="row between talk-past" href="#/decode/${x.id}"><span class="zh">${esc(x.preview)}</span><span class="muted" style="font-size:13px">${esc(x.summary || '')} · ${ago(x.created_at)}</span></a>`).join('')}</div>` : ''}
@@ -38,7 +71,7 @@ export async function renderComments(app) {
   let week = '';
   try { week = sessionStorage.getItem('ms_cm_week') || ''; } catch { /* 무시 */ }
   if (!week && d.practice.length) week = String(d.practice[0].week);
-  let mode = 'week';
+  let mode = curCourse() === 'shortform' ? 'week' : 'custom';
   function draw() {
     const pp = d.practice.find((x) => String(x.week) === String(week));
     app.innerHTML = `<div class="page">

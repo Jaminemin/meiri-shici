@@ -1,5 +1,5 @@
 // 화면 이동
-import { state, esc, get, post, fail, toast, speak, GOOGLE_G } from './core.js';
+import { state, esc, get, post, fail, toast, speak, GOOGLE_G, setCourse, courseOfGid } from './core.js';
 import { renderLanding, renderPending } from './landing.js';
 import { renderPreview } from './preview.js';
 import { renderCommonApps } from './common.js';
@@ -109,6 +109,9 @@ async function route() {
         .catch(() => {});
     }
     renderChrome(['comments', 'decode', 'mywords', 'talk'].includes(parts[0]) ? 'lab' : parts[0] || '');
+    if (parts[0] === 'home' && parts[1]) setCourse(parts[1]);
+    if (parts[0] === 'preview' && parts[1]) setCourse(parts[1]);
+    if (parts[0] === 'week' && parts[1]) setCourse(courseOfGid(parts[1]));
     if (!parts.length) return renderLanding(app);
     if (parts[0] === 'welcome') return renderLanding(app, { browse: true });
     if (parts[0] === 'preview') return renderPreview(app, parts[1] || '', parts[2] || '');
