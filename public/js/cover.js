@@ -16,7 +16,7 @@ export function coverHtml(w, { small = false } = {}) {
   }
   // 숏폼 과정 1~15주차: 주차별 일러스트 표지 (public/img/weeks/wNN.jpg)
   const n = Number(w.week);
-  if (w.format === 'class' && n >= 1 && n <= 15) {
+  if (w.format === 'class' && n >= 1 && n <= 15 && (!w.gid || (w.gid > 300 && w.gid <= 315))) {
     return `<figure class="cover art ${small ? 'sm' : ''}"><img src="/img/weeks/w${String(n).padStart(2, '0')}.jpg" alt="${esc(`${n}주차 ${w.title} 표지`)}" loading="lazy" decoding="async"></figure>`;
   }
   const kw = (w.keywords || []).filter(Boolean);

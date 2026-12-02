@@ -5,7 +5,7 @@ import { state, esc, GOOGLE_G } from './core.js';
 const LEVELS = [
   { key: 'shortform', name: '숏폼 중국어', zh: '短视频汉语', level: '초급~중급', icon: '🎬', blurb: '크리에이터처럼 말하는 중국어', ready: true },
   { key: 'job', name: '취업 중국어', zh: '求职汉语', level: '중급', icon: '💼', blurb: 'HSK · 스피킹 · 면접 · 비즈니스 · 사회자', ready: true },
-  { key: 'media', name: '미디어 중국어', zh: '影视新闻汉语', level: '중급~고급', icon: '📺', blurb: '광고 · 뉴스 · 영화로 배우기', ready: true },
+  { key: 'media', name: '미디어 중국어', zh: '影视新闻汉语', level: '중급~고급', icon: '📺', blurb: '광고 · 뉴스 · 영화 · 드라마 · 예능', ready: true },
 ];
 
 // 대문 배경 (파일, PC 위치, 모바일 위치) — 수업 장면 세 장을 번갈아 보여 준다
