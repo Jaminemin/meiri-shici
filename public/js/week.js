@@ -73,7 +73,7 @@ export async function renderWeek(app, ctx) {
   function head() {
     const st = d.state;
     return `<div class="page-head week-head">
-      <div><a href="#/course" class="muted" style="text-decoration:none">← 수업</a>${CLS ? `<div class="cw-stage">${esc(stageLabel(W))}</div>` : ''}
+      <div><a href="${W.stageName ? `#/home/${esc(W.course)}` : '#/course'}" class="muted" style="text-decoration:none">← ${W.stageName ? '과목' : '수업'}</a>${CLS ? `<div class="cw-stage">${esc(stageLabel(W))}</div>` : ''}
         <h1 style="margin-top:6px">${W.week}주차 · ${esc(W.title)} <span class="zh" style="color:var(--accent)">${esc(W.titleZh)}</span></h1></div>
       ${st.done ? '<div style="text-align:right"><div class="seal">完成</div></div>' : ''}
     </div>
@@ -87,7 +87,7 @@ export async function renderWeek(app, ctx) {
     return [
       { key: 'class:goal', go: 'class:goal', icon: '🎯', label: '학습 목표', sub: '이번 주 목표', done: !!st.checked },
       { key: 'class:plan', go: 'class:plan', icon: '🕒', label: '수업 내용 확인', sub: '180분 시간표', done: !!st.checked },
-      { key: 'class:creator', go: 'class:creator', icon: '🎬', label: '크리에이터 표현', sub: `${(W.creator || []).length}개`, done: !!st.checked },
+      { key: 'class:creator', go: 'class:creator', icon: W.labels?.exprIcon || '🎬', label: W.labels?.expr || '크리에이터 표현', sub: `${(W.creator || []).length}개`, done: !!st.checked },
       { key: 'words', go: 'words', icon: '📖', label: '필수 단어', sub: `${W.words.length}개`, done: st.words >= W.words.length },
       { key: 'pattern', go: 'pattern', icon: '💬', label: '필수 문장', sub: `${(W.examples || []).length}개`, done: false },
       { key: 'quiz', go: 'quiz', icon: '🎮', label: '퀴즈', sub: '개수 선택', done: st.quiz !== null && st.quiz >= d.passQuiz },

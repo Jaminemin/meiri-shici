@@ -1498,3 +1498,20 @@ body.on-landing .site-foot { display: none; }
 .hub-list li span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; }
 .hub-note { margin: 14px 0 0; font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) { .hub-ic, .hub-list li { animation: none !important; } }
+
+/* ===== 과목 허브: 카테고리별 주차 카드 ===== */
+.hub-weeks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.hub-weeks li { animation: railUp .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.12s + var(--n, 0) * .08s); }
+.hub-wk { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
+a.hub-wk:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); color: var(--ink); }
+.hub-wk.now { border-color: var(--accent); background: var(--accent-soft); }
+.hub-wk.lock { opacity: .62; }
+.hub-wk-no { flex: none; min-width: 58px; padding: 6px 0; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.hub-wk-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hub-wk-tx b { font-size: 15.5px; }
+.hub-wk-tx .zh { font-size: 13.5px; color: var(--accent); }
+.hub-wk-tx small { font-size: 13px; line-height: 1.45; }
+.hub-wk-go { flex: none; font-size: 13px; font-weight: 800; color: var(--accent); transition: transform .2s; }
+a.hub-wk:hover .hub-wk-go { transform: translateX(4px); }
+@media (max-width: 600px) { .hub-wk { gap: 10px; padding: 12px; } .hub-wk-no { min-width: 50px; font-size: 12px; } .hub-wk-tx small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hub-weeks li { animation: none !important; } }

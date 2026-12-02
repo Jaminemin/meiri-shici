@@ -109,7 +109,7 @@ function weekNo(v) {
 }
 // 과정 정보 (준비 중인 과정은 ready=false)
 function courseMeta(c) {
-  return { key: c.key, name: c.name, nameZh: c.nameZh || '', level: c.level, blurb: c.blurb || '', desc: c.desc || '', ready: c.ready, format: c.format || 'words', weeks: c.weeks.length };
+  return { key: c.key, name: c.name, nameZh: c.nameZh || '', level: c.level, blurb: c.blurb || '', desc: c.desc || '', cats: c.cats || null, labels: c.labels || null, ready: c.ready, format: c.format || 'words', weeks: c.weeks.length };
 }
 const courseList = () => visibleCourses().map(courseMeta);
 // 작문·기록에 저장된 주차 번호를 화면용(과정 안의 주차 번호)으로 바꿔 준다
@@ -200,8 +200,11 @@ route('GET', '/api/curriculum', (req, res, { url }) => {
 route('GET', '/api/preview', async (req, res, { url }) => {
   const c = pickCourse(url.searchParams.get('course'));
   if (!c.ready) return sendJson(res, 200, { notReady: true, course: courseMeta(c), courses: courseList() });
-  const w = weekData(c.offset + 1);
-  if (c.format === 'class') return sendJson(res, 200, { course: courseMeta(c), week: w, info: SHORTFORM_INFO, videos: await weekVideos(w.gid), total: c.weeks.length });
+  // 카테고리가 있는 과목(취업·미디어)은 카테고리마다 첫 주차를 맛보기로 열어 둔다
+  const want = Number(url.searchParams.get('week')) || 1;
+  const open = c.cats ? c.cats.map((x) => x.weeks[0]) : [1];
+  const w = weekData(c.offset + (open.includes(want) ? want : open[0]));
+  if (c.format === 'class') return sendJson(res, 200, { course: courseMeta(c), week: w, info: SHORTFORM_INFO, videos: await weekVideos(w.gid), total: c.weeks.length, open });
   sendJson(res, 200, { course: courseMeta(c), week: { week: w.week, hsk: w.hsk, title: w.title, titleZh: w.titleZh, goal: w.goal, words: w.words, patterns: w.patterns, examples: w.examples, mission: w.mission }, total: c.weeks.length });
 });
 

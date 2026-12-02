@@ -111,7 +111,7 @@ async function route() {
     renderChrome(['comments', 'decode', 'mywords', 'talk'].includes(parts[0]) ? 'lab' : parts[0] || '');
     if (!parts.length) return renderLanding(app);
     if (parts[0] === 'welcome') return renderLanding(app, { browse: true });
-    if (parts[0] === 'preview') return renderPreview(app, parts[1] || '');
+    if (parts[0] === 'preview') return renderPreview(app, parts[1] || '', parts[2] || '');
     if (parts[0] === 'common') return renderCommonApps(app);
     if (parts[0] === 'checkin') return renderCheckin(app, parts[1]);
     if (parts[0] === 'privacy') return renderPrivacy(app);

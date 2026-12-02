@@ -19,6 +19,7 @@ function transcriptBlock(v) {
 
 // 이번 주 숏폼 크리에이터 표현 + 만들어 볼 숏폼 + (교수자가 넣었다면) 참고 자료 링크
 function creatorBlock(W, videos) {
+  const L = W.labels || {};
   const items = (W.creator || [])
     .map((c) => `<div class="cw-cr"><div class="cw-cr-main"><button class="speak" data-speak="${esc(c.zh)}" aria-label="듣기">🔊</button><div><span class="zh cw-cr-zh">${esc(c.zh)}</span>${c.py ? ` <span class="py">${esc(c.py)}</span>` : ''}<div class="cw-cr-ko">${esc(c.ko)}</div></div></div>${c.use ? `<div class="muted cw-cr-use">${esc(c.use)}</div>` : ''}</div>`)
     .join('');
@@ -32,11 +33,11 @@ function creatorBlock(W, videos) {
     .join('');
   const kws = (W.keywords || []).map((k) => `<span class="tag zh">${esc(k)}</span>`).join('');
   return `<div class="card" id="cw-creator">
-    <div class="ai-label">이번 주 크리에이터 표현</div>
-    <p class="muted" style="font-size:14px;margin:4px 0 10px">중국 숏폼 크리에이터들이 실제로 많이 쓰는 말이에요. 🔊를 눌러 듣고 따라 해 보세요.</p>
+    <div class="ai-label">이번 주 ${esc(L.expr || '크리에이터 표현')}</div>
+    <p class="muted" style="font-size:14px;margin:4px 0 10px">${esc(L.exprNote || '중국 숏폼 크리에이터들이 실제로 많이 쓰는 말이에요. 🔊를 눌러 듣고 따라 해 보세요.')}</p>
     ${items ? `<div class="cw-crs">${items}</div>` : '<p class="muted">이번 주 표현을 준비 중이에요.</p>'}
-    ${(W.videos || []).length ? `<div class="ai-label" style="margin-top:14px">이번 주에 만들어 볼 숏폼</div><ul class="cw-list">${W.videos.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
-    ${kws ? `<div class="ai-label" style="margin-top:10px">크리에이터가 자주 찾는 검색어</div><div class="tags">${kws}</div>` : ''}
+    ${(W.videos || []).length ? `<div class="ai-label" style="margin-top:14px">${esc(L.make || '이번 주에 만들어 볼 숏폼')}</div><ul class="cw-list">${W.videos.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>` : ''}
+    ${kws ? `<div class="ai-label" style="margin-top:10px">${esc(L.search || '크리에이터가 자주 찾는 검색어')}</div><div class="tags">${kws}</div>` : ''}
     ${refs ? `<div class="ai-label" style="margin-top:14px">참고 자료</div><div class="cw-videos">${refs}</div>` : ''}
   </div>`;
 }
@@ -113,6 +114,7 @@ export function gradeHtml(g) {
 }
 
 export function stageLabel(W) {
+  if (W.stageName) return W.stageName;
   return W.stage ? `${W.stage}단계 · ${STAGE_NAME[W.stage] || ''}` : '';
 }
 

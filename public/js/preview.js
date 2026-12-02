@@ -1,5 +1,5 @@
 // 로그인 없이 보는 1주차 맛보기 (단어·문형·예문만, 저장·퀴즈·작문 없음)
-import { HUBS, renderHub } from './hub.js';
+import { hasHub, renderHub } from './hub.js';
 import { state, esc, get, speak, GOOGLE_G } from './core.js';
 import { exGridHtml, bindExGrids } from './sentgrid.js';
 import { pandaCell } from './panda-art.js';
@@ -9,16 +9,23 @@ import { writeIn } from './motion.js';
 
 const NUM_COLORS = ['#2d5bd1', '#1c9a8f', '#7a4fd0', '#e0821a', '#3c9a4e', '#d4456f'];
 
-export async function renderPreview(app, course = '') {
+export async function renderPreview(app, course = '', week = '') {
   app.innerHTML = '<div class="page"><div class="empty">불러오는 중…</div></div>';
   let d;
   try {
-    d = await get(`/api/preview?course=${encodeURIComponent(course)}`);
+    // 카테고리가 있는 과목은 주차를 고르지 않았으면 과목 허브(카테고리별 주차 목록)를 보여 준다
+    if (course && !week) {
+      const cur = await get(`/api/curriculum?course=${encodeURIComponent(course)}`);
+      if (cur.course?.key === course && hasHub(cur.course)) {
+        renderHub(app, cur.course, { weeks: cur.weeks, back: '<a href="#/" class="muted" style="text-decoration:none;display:inline-block;margin-bottom:8px">← 처음으로</a>' });
+        return;
+      }
+    }
+    d = await get(`/api/preview?course=${encodeURIComponent(course)}${week ? `&week=${encodeURIComponent(week)}` : ''}`);
   } catch (e) {
     app.innerHTML = `<div class="page"><div class="notice bad">맛보기를 불러오지 못했습니다. (${esc(e.message)})</div><a class="btn" href="#/">처음으로</a></div>`;
     return;
   }
-  if (d.notReady && HUBS[d.course.key]) return renderHub(app, d.course, { back: '<a href="#/" class="muted" style="text-decoration:none;display:inline-block;margin-bottom:8px">← 처음으로</a>' });
   if (d.notReady) {
     app.innerHTML = `<div class="page"><div class="card" style="text-align:center;padding:40px 20px"><div class="soon-ic" aria-hidden="true">${{ job: '💼', media: '📺' }[d.course.key] || '🛠️'}</div><h2>${esc(d.course.name)} · 준비 중</h2>${d.course.desc ? `<p>${esc(d.course.desc)}</p>` : ''}<p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 맛보기를 볼 수 있습니다.</p><a class="btn" href="#/">처음으로</a></div></div>`;
     return;
@@ -109,7 +116,7 @@ function previewClass(app, d) {
   const items = [
     { key: 'goal', icon: '🎯', label: '학습 목표', sub: `${W.week}주차`, real: true },
     { key: 'plan', icon: '🕒', label: '수업 내용 확인', sub: '180분 시간표', real: true },
-    { key: 'creator', icon: '🎬', label: '크리에이터 표현', sub: `${(W.creator || []).length}개`, real: true },
+    { key: 'creator', icon: W.labels?.exprIcon || '🎬', label: W.labels?.expr || '크리에이터 표현', sub: `${(W.creator || []).length}개`, real: true },
     { key: 'words', icon: '📖', label: '필수 단어', sub: `${nW}개`, real: true },
     { key: 'sent', icon: '💬', label: '필수 문장', sub: `${nS}개`, real: true },
     { key: 'lock', icon: '🧩', label: '퀴즈 · 과제', sub: '로그인 후 이용', locked: true },
