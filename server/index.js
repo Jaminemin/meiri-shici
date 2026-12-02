@@ -109,7 +109,7 @@ function weekNo(v) {
 }
 // 과정 정보 (준비 중인 과정은 ready=false)
 function courseMeta(c) {
-  return { key: c.key, name: c.name, nameZh: c.nameZh || '', level: c.level, ready: c.ready, format: c.format || 'words', weeks: c.weeks.length };
+  return { key: c.key, name: c.name, nameZh: c.nameZh || '', level: c.level, blurb: c.blurb || '', desc: c.desc || '', ready: c.ready, format: c.format || 'words', weeks: c.weeks.length };
 }
 const courseList = () => visibleCourses().map(courseMeta);
 // 작문·기록에 저장된 주차 번호를 화면용(과정 안의 주차 번호)으로 바꿔 준다

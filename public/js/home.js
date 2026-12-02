@@ -4,7 +4,7 @@ import { feedbackHtml } from './fb.js';
 import { coverHtml } from './cover.js';
 
 // 과목 카드 그림: 첫 대문(판다 화면)과 같은 이모지
-const COURSE_ICON = { shortform: '🎬', travel: '✈️', hsk: '📘', emcee: '🎤' };
+const COURSE_ICON = { shortform: '🎬', job: '💼', media: '📺', travel: '✈️', hsk: '📘', emcee: '🎤' };
 
 export const TRACKS = {
   listen: { name: '듣기 수업', tab: 'listen', icon: '🎧', desc: '음성을 듣고 같은 주차 예문 4개 중 맞는 중국어 문장을 고릅니다. 귀로 익힙니다.' },
@@ -164,7 +164,7 @@ export async function renderHome(app, ctx = {}) {
   const cls = d.course?.format === 'class';
   if (d.notReady) {
     app.innerHTML = `<div class="page">${coursePicker(d.courses, d.course.key)}
-      <div class="card" style="text-align:center;padding:40px 20px"><h2>${esc(d.course.name)} · 준비 중</h2><p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 바로 시작할 수 있습니다.</p></div></div>`;
+      <div class="card" style="text-align:center;padding:40px 20px"><div class="soon-ic" aria-hidden="true">${COURSE_ICON[d.course.key] || '🛠️'}</div><h2>${esc(d.course.name)} · 준비 중</h2>${d.course.desc ? `<p>${esc(d.course.desc)}</p>` : ''}<p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 바로 시작할 수 있습니다.</p></div></div>`;
     return;
   }
   const s = d.summary;

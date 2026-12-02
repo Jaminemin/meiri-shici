@@ -1,10 +1,11 @@
 // 대문 페이지(처음 화면). 로그인한 사용자는 바로 대시보드로 보낸다.
 import { state, esc, GOOGLE_G } from './core.js';
 
-// 대문에서 고르는 과목 (준비 중인 과목은 ready=false)
+// 대문에서 입장하는 과목 세 개 (준비 중인 과목은 ready=false)
 const LEVELS = [
-  { key: 'shortform', name: '숏폼 중국어', level: '초급~중급', icon: '🎬', ready: true },
-  { key: 'common', name: '공통', level: '공통', icon: '📱', ready: true },
+  { key: 'shortform', name: '숏폼 중국어', zh: '短视频汉语', level: '초급~중급', icon: '🎬', blurb: '크리에이터처럼 말하는 중국어', ready: true },
+  { key: 'job', name: '취업 중국어', zh: '求职汉语', level: '중급', icon: '💼', blurb: '면접 · 이메일 · 전화와 회의', ready: false },
+  { key: 'media', name: '미디어 중국어', zh: '影视新闻汉语', level: '중급~고급', icon: '📺', blurb: '영화 · 드라마 · 뉴스로 배우기', ready: false },
 ];
 
 // 대문 배경 (파일, PC 위치, 모바일 위치) — 수업 장면 세 장을 번갈아 보여 준다
@@ -25,20 +26,21 @@ export async function renderLanding(app, { browse = false } = {}) {
   }
   const signedIn = Boolean(u);
   document.body.classList.add('on-landing');
-  const levelHref = (c) => (c.key === 'common' ? '#/common' : signedIn ? `#/home/${c.key}` : `#/preview/${c.key}`);
+  const levelHref = (c) => (signedIn ? `#/home/${c.key}` : `#/preview/${c.key}`);
   app.innerHTML = `
   <section class="gate-full">
     <div class="gate-slides" aria-hidden="true">
       ${SLIDES.map((sl, k) => `<div class="gate-slide${k ? '' : ' on'}" style="background-image:url('/img/${sl[0]}');--pos:${sl[1]};--mpos:${sl[2]}"></div>`).join('')}
     </div>
     <div class="gate-full-in">
-      <span class="gate-photo-tag">短视频 · 15주 과정</span>
-      <h1 class="gate-photo-title">숏폼 중국어</h1>
-      <p class="gate-photo-zh zh">短视频与现代汉语学习</p>
-      <p class="gate-full-hook">중국어로 크리에이터가 돼 봐요!<br>브이로그부터 맛집 라이브 방송까지!</p>
-      <div class="gate-full-cards">
-        ${LEVELS.map((c) => `<a class="gate-glass" href="${levelHref(c)}"><span class="level-icon">${c.icon}</span><span><small>${esc(c.level)}</small><b>${esc(c.name)}</b><em>${c.key === 'common' ? '필수 앱 보기 →' : signedIn ? '학습하기 →' : '1주차 맛보기 →'}</em></span></a>`).join('')}
+      <span class="gate-photo-tag">3과목 · 각 15주 과정</span>
+      <h1 class="gate-photo-title">중국어 수업</h1>
+      <p class="gate-photo-zh zh">现代汉语学习</p>
+      <p class="gate-full-hook">목표에 맞는 과목을 골라 입장하세요.</p>
+      <div class="gate-full-cards gate-enter">
+        ${LEVELS.map((c, i) => `<a class="gate-glass gate-course${c.ready ? '' : ' soon'}" href="${levelHref(c)}" style="--i:${i}"><span class="level-icon" aria-hidden="true">${c.icon}</span><span><small>${esc(c.level)}${c.ready ? '' : ' · 준비 중'}</small><b>${esc(c.name)}</b><span class="gc-zh zh">${esc(c.zh)}</span><em>${esc(c.blurb)}</em></span><span class="gc-go" aria-hidden="true">${c.ready ? '입장 →' : '미리 보기 →'}</span></a>`).join('')}
       </div>
+      <a class="gate-common" href="#/common">📱 중국 방문 필수 앱 보기 →</a>
       ${signedIn ? '<a class="btn primary" href="#/home" style="margin-top:14px">내 학습으로 돌아가기</a>' : '<p class="gate-full-note">처음 가입하면 관리자가 승인한 뒤부터 학습할 수 있습니다.</p>'}
       <a class="gate-photo-univ" href="https://www.hufs.ac.kr" target="_blank" rel="noopener noreferrer" aria-label="한국외국어대학교 홈페이지로 이동"><img src="/img/hufs-logo.png" alt="한국외국어대학교" /></a>
       <div class="gate-foot"><p>제작 한국외국어대학교 한중문화학과 박사과정 민지수</p><p><a href="#/privacy">개인정보처리방침</a> • <a href="#/guide">사용법과 흐름도</a></p><p><a href="mailto:minjeesoo@hufs.ac.kr">📫 minjeesoo@hufs.ac.kr</a></p></div>

@@ -294,7 +294,9 @@ export const WEEKS = [
 // 숏폼(301~315)은 수업 안내형(format: 'class') 과정이다. 지금 화면에는 숏폼 과정만 보이고,
 // 이전 세 과정은 hidden으로 두어 지난 기록(진도·작문)만 그대로 남긴다.
 export const COURSES = {
-  shortform: { key: 'shortform', name: SHORTFORM_INFO.name, nameZh: SHORTFORM_INFO.nameZh, level: '초급~중급', offset: 300, ready: true, format: 'class', weeks: SHORTFORM_WEEKS },
+  shortform: { key: 'shortform', name: SHORTFORM_INFO.name, nameZh: SHORTFORM_INFO.nameZh, level: '초급~중급', offset: 300, ready: true, format: 'class', blurb: '크리에이터처럼 말하는 중국어', weeks: SHORTFORM_WEEKS },
+  job: { key: 'job', name: '취업 중국어', nameZh: '求职汉语', level: '중급', offset: 400, ready: false, weeks: [], blurb: '면접 · 자기소개서 · 비즈니스 이메일 · 전화와 회의', desc: '중국어 면접, 자기소개서, 비즈니스 이메일, 전화·회의 표현을 취업 상황별로 익히는 과목입니다.' },
+  media: { key: 'media', name: '미디어 중국어', nameZh: '影视新闻汉语', level: '중급~고급', offset: 500, ready: false, weeks: [], blurb: '영화 · 드라마 · 뉴스로 배우는 중국어', desc: '영화·드라마의 구어체에서 뉴스의 문어체까지, 미디어 속 중국어를 단계별로 익히는 과목입니다.' },
   travel: { key: 'travel', name: '여행 중국어', level: '초급', offset: 0, ready: true, hidden: true, weeks: TRAVEL_DRAFT_WEEKS },
   hsk: { key: 'hsk', name: 'HSK 중국어', level: '중급', offset: 100, ready: true, hidden: true, weeks: HSK_DRAFT_WEEKS },
   emcee: { key: 'emcee', name: '사회자 중국어', level: '고급', offset: 200, ready: true, hidden: true, weeks: EMCEE_DRAFT_WEEKS },

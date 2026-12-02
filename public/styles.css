@@ -1457,3 +1457,30 @@ body.on-landing .site-foot { display: none; }
 @keyframes emgGlow { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 14px color-mix(in srgb, var(--bad) 50%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .cg-ic, .rail-panel .common-list > li, .common-page .app-ic, .common-page .emg-num { animation: none !important; } }
 .rail-i.done .rail-ck { display: none !important; }
+
+/* ===== 메인: 과목 3개 입장 버튼 ===== */
+.gate-full-cards.gate-enter { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+.gate-course { position: relative; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 18px 16px; animation: railUp .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.15s + var(--i, 0) * .12s); }
+.gate-course > span:nth-child(2) { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+.gate-course .level-icon { font-size: 34px; display: inline-block; animation: appBob 3.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.9s); }
+.gate-course b { font-size: 19px; }
+.gate-course .gc-zh { font-size: 13px; color: rgba(255, 255, 255, .85); }
+.gate-course em { margin-top: 2px; line-height: 1.4; }
+.gate-course .gc-go { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 99px; background: #fff; color: #4f46e5; font-size: 13px; font-weight: 800; transition: transform .2s; }
+.gate-course:hover .gc-go { transform: translateX(4px); }
+.gate-course:hover .level-icon { animation-play-state: paused; transform: rotate(-8deg) scale(1.15); }
+.gate-course.soon { background: rgba(255, 255, 255, .1); }
+.gate-course.soon .gc-go { background: rgba(255, 255, 255, .22); color: #fff; }
+.gate-common { display: inline-block; margin-top: 14px; font-size: 13.5px; color: rgba(255, 255, 255, .85); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+.gate-common:hover { color: #fff; }
+.soon-ic { font-size: 44px; animation: railFloat 3.2s ease-in-out infinite; }
+@media (max-width: 760px) {
+  .gate-full-cards.gate-enter { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .gate-course { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+  .gate-course .level-icon { font-size: 28px; }
+  .gate-course > span:nth-child(2) { flex: 1; }
+  .gate-course b { font-size: 16px; }
+  .gate-course .gc-go { margin: 0; flex: none; padding: 4px 10px; font-size: 12px; }
+  .gate-course .gc-zh { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gate-course, .gate-course .level-icon, .soon-ic { animation: none !important; } }

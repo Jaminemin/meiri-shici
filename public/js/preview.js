@@ -18,7 +18,7 @@ export async function renderPreview(app, course = '') {
     return;
   }
   if (d.notReady) {
-    app.innerHTML = `<div class="page"><div class="card" style="text-align:center;padding:40px 20px"><h2>${esc(d.course.name)} · 준비 중</h2><p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 맛보기를 볼 수 있습니다.</p><a class="btn" href="#/">처음으로</a></div></div>`;
+    app.innerHTML = `<div class="page"><div class="card" style="text-align:center;padding:40px 20px"><div class="soon-ic" aria-hidden="true">${{ job: '💼', media: '📺' }[d.course.key] || '🛠️'}</div><h2>${esc(d.course.name)} · 준비 중</h2>${d.course.desc ? `<p>${esc(d.course.desc)}</p>` : ''}<p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 맛보기를 볼 수 있습니다.</p><a class="btn" href="#/">처음으로</a></div></div>`;
     return;
   }
   const W = d.week;
