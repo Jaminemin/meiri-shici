@@ -1515,3 +1515,7 @@ a.hub-wk:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-
 a.hub-wk:hover .hub-wk-go { transform: translateX(4px); }
 @media (max-width: 600px) { .hub-wk { gap: 10px; padding: 12px; } .hub-wk-no { min-width: 50px; font-size: 12px; } .hub-wk-tx small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hub-weeks li { animation: none !important; } }
+/* 메인 배경(모바일): 사진을 화면 위쪽에 덜 확대해서 보여 준다 */
+@media (max-width: 760px) {
+  .gate-slide { background-size: auto 60%; background-position: var(--mpos, center) 0; background-color: #1d1612; }
+}

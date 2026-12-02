@@ -8,11 +8,15 @@ const LEVELS = [
   { key: 'media', name: '미디어 중국어', zh: '影视新闻汉语', level: '중급~고급', icon: '📺', blurb: '광고 · 뉴스 · 영화 · 드라마 · 예능', ready: true },
 ];
 
-// 대문 배경 (파일, PC 위치, 모바일 위치) — 수업 장면 세 장을 번갈아 보여 준다
+// 대문 배경 (파일, PC 위치, 모바일 위치) — 세 과목을 담은 일곱 장을 번갈아 보여 준다
 const SLIDES = [
-  ['hero-1.jpg', '70% 40%', '80% 40%'],
-  ['hero-2.jpg', '78% 40%', '82% 40%'],
-  ['hero-4.jpg', '60% 40%', '40% 40%'],
+  ['main-1.jpg', '50% 40%', '50%'],
+  ['main-2.jpg', '36% 40%', '41%'],
+  ['main-3.jpg', '0% 40%', '7%'],
+  ['main-4.jpg', '84% 40%', '71%'],
+  ['main-5.jpg', '22% 40%', '33%'],
+  ['main-6.jpg', '90% 40%', '84%'],
+  ['main-7.jpg', '70% 40%', '62%'],
 ];
 
 // browse: 로그인한 사용자가 집 아이콘으로 대문을 다시 볼 때 (대시보드로 튕기지 않는다)
@@ -59,7 +63,7 @@ export async function renderLanding(app, { browse = false } = {}) {
       slides.forEach((el, k) => el.classList.toggle('on', k === i));
       app.querySelectorAll('.gate-dots i').forEach((el, k) => el.classList.toggle('on', k === i));
     };
-    const t = setInterval(tick, 3000);
+    const t = setInterval(tick, 4000);
   }
 }
 
