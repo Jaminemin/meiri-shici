@@ -1,4 +1,5 @@
 // 로그인 없이 보는 1주차 맛보기 (단어·문형·예문만, 저장·퀴즈·작문 없음)
+import { HUBS, renderHub } from './hub.js';
 import { state, esc, get, speak, GOOGLE_G } from './core.js';
 import { exGridHtml, bindExGrids } from './sentgrid.js';
 import { pandaCell } from './panda-art.js';
@@ -17,6 +18,7 @@ export async function renderPreview(app, course = '') {
     app.innerHTML = `<div class="page"><div class="notice bad">맛보기를 불러오지 못했습니다. (${esc(e.message)})</div><a class="btn" href="#/">처음으로</a></div>`;
     return;
   }
+  if (d.notReady && HUBS[d.course.key]) return renderHub(app, d.course, { back: '<a href="#/" class="muted" style="text-decoration:none;display:inline-block;margin-bottom:8px">← 처음으로</a>' });
   if (d.notReady) {
     app.innerHTML = `<div class="page"><div class="card" style="text-align:center;padding:40px 20px"><div class="soon-ic" aria-hidden="true">${{ job: '💼', media: '📺' }[d.course.key] || '🛠️'}</div><h2>${esc(d.course.name)} · 준비 중</h2>${d.course.desc ? `<p>${esc(d.course.desc)}</p>` : ''}<p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 맛보기를 볼 수 있습니다.</p><a class="btn" href="#/">처음으로</a></div></div>`;
     return;

@@ -1484,3 +1484,17 @@ body.on-landing .site-foot { display: none; }
   .gate-course .gc-zh { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gate-course, .gate-course .level-icon, .soon-ic { animation: none !important; } }
+
+/* ===== 과목 허브(준비 중 과목의 카테고리) ===== */
+.hub-page .page-head p { max-width: 60ch; }
+.hub-card { padding: 22px; }
+.hub-top { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.hub-top h2 { margin: 2px 0 0; }
+.hub-zh { font-size: 15px; color: var(--muted); font-weight: 500; }
+.hub-ic { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; font-size: 30px; background: var(--accent-soft); animation: appBob 3.2s ease-in-out infinite; }
+.hub-sub { margin: 16px 0 8px; font-size: 13px; font-weight: 800; color: var(--accent); }
+.hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hub-list li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: var(--surface-2); animation: railSlide .5s both; animation-delay: calc(.12s + var(--n, 0) * .09s); }
+.hub-list li span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; }
+.hub-note { margin: 14px 0 0; font-size: 13.5px; }
+@media (prefers-reduced-motion: reduce) { .hub-ic, .hub-list li { animation: none !important; } }

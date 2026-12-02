@@ -1,4 +1,5 @@
 // 사용자 대시보드, 15주 과정, 내 작문
+import { HUBS, renderHub } from './hub.js';
 import { esc, get, post, fmtDate, ago, toast } from './core.js';
 import { feedbackHtml } from './fb.js';
 import { coverHtml } from './cover.js';
@@ -162,6 +163,7 @@ export async function renderHome(app, ctx = {}) {
   app.innerHTML = '<div class="page"><div class="empty">불러오는 중…</div></div>';
   const d = await get(`/api/dashboard${course ? `?course=${encodeURIComponent(course)}` : ''}`);
   const cls = d.course?.format === 'class';
+  if (d.notReady && HUBS[d.course.key]) return renderHub(app, d.course, { picker: coursePicker(d.courses, d.course.key) });
   if (d.notReady) {
     app.innerHTML = `<div class="page">${coursePicker(d.courses, d.course.key)}
       <div class="card" style="text-align:center;padding:40px 20px"><div class="soon-ic" aria-hidden="true">${COURSE_ICON[d.course.key] || '🛠️'}</div><h2>${esc(d.course.name)} · 준비 중</h2>${d.course.desc ? `<p>${esc(d.course.desc)}</p>` : ''}<p class="muted">이 과목의 자료를 만들고 있어요. 준비되면 여기에서 바로 시작할 수 있습니다.</p></div></div>`;
