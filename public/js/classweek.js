@@ -83,9 +83,10 @@ export function taskBlock(W, level) {
 export function classParts(W, videos) {
   const goal = `<div class="card cw-goal-card">
       <div class="cw-goal-head"><span class="ai-label">학습 목표</span><span class="zh cw-goal-zh">${esc(W.titleZh)}</span></div>
-      <div class="cw-media ${W.intro?.src ? 'two' : ''}">
+      <div class="cw-media ${W.intro?.src || W.lead ? 'two' : ''} ${W.lead ? 'lead' : ''}">
+        ${W.lead ? `<figure class="cover art"><img src="${esc(W.lead)}" alt="${esc(`${W.course === 'job' ? '취업 중국어' : ''} 15주 로드맵`.trim())}" loading="lazy" decoding="async"></figure>` : ''}
         ${coverHtml({ ...W, caption: W.patterns?.[0]?.zh || W.titleZh })}
-        ${W.intro?.src ? `<video class="cw-intro" controls playsinline preload="metadata" poster="${esc(W.intro.poster || '')}" aria-label="${esc(W.intro.title || '학습 목표 안내 영상')}"><source src="${esc(W.intro.src)}" type="video/mp4"></video>` : ''}
+        ${!W.lead && W.intro?.src ? `<video class="cw-intro" controls playsinline preload="metadata" poster="${esc(W.intro.poster || '')}" aria-label="${esc(W.intro.title || '학습 목표 안내 영상')}"><source src="${esc(W.intro.src)}" type="video/mp4"></video>` : ''}
       </div>
       <ol class="cw-goals">${W.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
       <div class="muted" style="font-size:14px">핵심 언어 학습: <b style="color:var(--ink)">${esc(W.focus)}</b></div>

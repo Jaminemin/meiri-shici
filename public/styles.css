@@ -1002,6 +1002,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .cw-media.two { grid-template-columns: 1fr 1fr; }
 .cw-media .cover, .cw-media .cover.art { aspect-ratio: 16 / 9; max-width: none; margin: 0; border-radius: 14px; }
 .cw-media:not(.two) .cover { max-width: 780px; }
+/* 로드맵 + 주차 일러스트: 그림 속 제목이 잘리지 않도록 전체를 보여 준다 */
+.cw-media.lead .cover img { object-fit: contain; background: #f4f2fb; }
 @media (max-width: 760px) { .cw-media.two { grid-template-columns: 1fr; } }
 
 /* 모바일 단어 카드: 한 줄에 두 개씩, 작게 */

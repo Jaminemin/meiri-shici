@@ -47,9 +47,6 @@ export const JOB_WEEKS = [
   {
     week: 1, stage: 1,
     ...fromDraft(HSK_DRAFT_WEEKS[1], {
-      // 주차 표지 그림(public/img/job)과 학습 목표 안내 영상(직접 만든 AI 영상, public/media)
-      art: '/img/job/w01.jpg',
-      intro: { src: '/media/job-w01-intro.mp4', poster: '/media/job-w01-intro.jpg', title: '1주차 학습 목표 안내' },
       goals: ['HSK 4급 수준의 직장·업무 어휘를 익힌다.', '맡은 일과 진행 상황을 설명하는 문형을 익힌다.', 'HSK 4급 듣기·독해 지문에서 업무 상황을 파악한다.'],
       videos: ['내가 맡은 일 소개하기', 'HSK 4급 듣기 유형 풀어 보기', '문제를 해결한 경험 말하기'],
       creator: [
@@ -581,3 +578,9 @@ export const JOB_WEEKS = [
     }),
   },
 ];
+
+// 학습 목표 카드 그림: 왼쪽은 15주 로드맵(모든 주차 공통), 오른쪽은 주차별 일러스트 (public/img/job)
+for (const w of JOB_WEEKS) {
+  w.lead = '/img/job/roadmap.jpg';
+  w.art = `/img/job/w${String(w.week).padStart(2, '0')}.jpg`;
+}
