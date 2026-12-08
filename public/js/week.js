@@ -1,5 +1,5 @@
 // 주차 학습: 단어 → 문형·예문 → 퀴즈 → 작문 미션(AI 첨삭)
-import { state, esc, get, post, fail, toast, busy, speak, modal } from './core.js';
+import { state, esc, get, post, fail, toast, busy, speak, modal, courseOfGid } from './core.js';
 import { weekList, bindWeekList } from './home.js';
 import { classParts, convoCard, bindClassWeek, taskBlock, gradeHtml, stageLabel } from './classweek.js';
 import { railHtml, pagerHtml, placeIndicator } from './rail.js';
@@ -38,8 +38,9 @@ function saveKnown(week, set) {
 
 export async function renderWeek(app, ctx) {
   app.innerHTML = '<div class="page"><div class="empty">불러오는 중…</div></div>';
-  // 넓은 화면에서는 주차 목록을 왼쪽에 계속 보여 준다 (홈과 같은 목차)
-  const wlP = window.matchMedia('(min-width: 1100px)').matches ? get('/api/dashboard').then((x) => x.weeks).catch(() => null) : Promise.resolve(null);
+  // 넓은 화면에서는 주차 목록을 왼쪽에 계속 보여 준다 (홈과 같은 목차) — 지금 보는 주차의 과목 목록을 불러온다
+  const wlCourse = courseOfGid(ctx.week);
+  const wlP = window.matchMedia('(min-width: 1100px)').matches ? get(`/api/dashboard${wlCourse ? `?course=${wlCourse}` : ''}`).then((x) => x.weeks).catch(() => null) : Promise.resolve(null);
   let d = await get(`/api/weeks/${ctx.week}`);
   const W = d.week;
   const wlWeeks = await wlP;

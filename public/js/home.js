@@ -147,7 +147,7 @@ export async function renderTrack(app, key) {
     app.innerHTML = '<div class="page"><div class="empty">없는 수업입니다. <a href="#/home">처음으로</a></div></div>';
     return;
   }
-  const d = await get('/api/dashboard');
+  const d = await get(`/api/dashboard?course=${encodeURIComponent(curCourse())}`);
   app.innerHTML = `<div class="page">
     <div class="page-head"><div><a href="#/home" class="muted" style="text-decoration:none">← 홈</a><h1 style="margin-top:6px">${t.icon} ${t.name}</h1><p>${t.desc}</p></div></div>
     <div class="card"><div class="card-head"><h2>15주 중 고르기</h2><span class="muted" style="font-size:13px">주차를 누르면 ${t.name} 화면으로 이동합니다</span></div>${weekCards(d.weeks, d.current.gid, { tab: t.tab })}</div>
