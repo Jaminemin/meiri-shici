@@ -10,7 +10,7 @@ import { EMCEE_DRAFT_WEEKS } from './emcee.js';
 import { JOB_WEEKS, JOB_CATS, JOB_LABELS } from './job.js';
 import { MEDIA_WEEKS, MEDIA_CATS, MEDIA_LABELS } from './media.js';
 import { FORM_PY, FORM_KR, WORD_KR, EXAMPLE_KR } from './formpy.js';
-import { SHORTFORM_WEEKS, SHORTFORM_INFO, ASSESS, TEAM_ROLES, LEVELS, CONVO } from './shortform.js';
+import { SHORTFORM_WEEKS, SHORTFORM_CATS, SHORTFORM_INFO, ASSESS, TEAM_ROLES, LEVELS, CONVO } from './shortform.js';
 
 export { SHORTFORM_INFO, ASSESS, TEAM_ROLES, LEVELS, CONVO };
 
@@ -296,7 +296,7 @@ export const WEEKS = [
 // 숏폼(301~315)은 수업 안내형(format: 'class') 과정이다. 지금 화면에는 숏폼 과정만 보이고,
 // 이전 세 과정은 hidden으로 두어 지난 기록(진도·작문)만 그대로 남긴다.
 export const COURSES = {
-  shortform: { key: 'shortform', name: SHORTFORM_INFO.name, nameZh: SHORTFORM_INFO.nameZh, level: '초급~중급', offset: 300, ready: true, format: 'class', blurb: '크리에이터처럼 말하는 중국어', weeks: SHORTFORM_WEEKS },
+  shortform: { key: 'shortform', name: SHORTFORM_INFO.name, nameZh: SHORTFORM_INFO.nameZh, level: '초급~중급', offset: 300, ready: true, format: 'class', blurb: '크리에이터처럼 말하는 중국어', weeks: SHORTFORM_WEEKS, cats: SHORTFORM_CATS, desc: '중국 숏폼 크리에이터가 쓰는 말로 일상 표현부터 인터넷 문화, 숏폼 제작까지 카테고리별로 3주씩, 모두 15주 동안 익히는 과목입니다.' },
   job: { key: 'job', name: '취업 중국어', nameZh: '求职汉语', level: '중급', offset: 400, ready: true, format: 'class', weeks: JOB_WEEKS, cats: JOB_CATS, labels: JOB_LABELS, blurb: 'HSK · 스피킹 · 면접 · 비즈니스 · 사회자', desc: 'HSK부터 스피킹, 면접, 비즈니스, 사회자 중국어까지 취업에 필요한 중국어를 카테고리별로 3주씩, 모두 15주 동안 익히는 과목입니다.' },
   media: { key: 'media', name: '미디어 중국어', nameZh: '影视新闻汉语', level: '중급~고급', offset: 500, ready: true, format: 'class', weeks: MEDIA_WEEKS, cats: MEDIA_CATS, labels: MEDIA_LABELS, blurb: '광고 · 뉴스 · 영화 · 드라마 · 예능', desc: '광고 · 뉴스 · 영화 · 드라마 · 예능, 다섯 미디어를 3주씩 15주 동안 익히는 과목입니다.' },
   travel: { key: 'travel', name: '여행 중국어', level: '초급', offset: 0, ready: true, hidden: true, weeks: TRAVEL_DRAFT_WEEKS },

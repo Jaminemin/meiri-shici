@@ -70,6 +70,15 @@ export const SHORTFORM_INFO = {
 
 const LUNCH = ['80~90분', '휴식'];
 
+// 카테고리 5개 × 3주 (취업·미디어 중국어와 같은 형식으로 주차를 묶어 보여 준다)
+export const SHORTFORM_CATS = [
+  { key: 'daily', icon: '🎥', label: '일상 숏폼', zh: '日常短视频', blurb: '도우인 입문, 브이로그, 먹방과 음식 리뷰', weeks: [1, 2, 3] },
+  { key: 'life', icon: '🛍️', label: '생활과 현장', zh: '生活与街头', blurb: '쇼핑과 소비, 여행과 현지 생활, 길거리 인터뷰', weeks: [4, 5, 6] },
+  { key: 'people', icon: '💬', label: '감정과 직장', zh: '情感与职场', blurb: '감정과 인간관계, 중간 종합평가, 직장과 비즈니스', weeks: [7, 8, 9] },
+  { key: 'society', icon: '🌐', label: '인터넷과 사회', zh: '网络与社会', blurb: '인터넷 유행어와 밈, 청년문화, 사회 이슈와 의견 표현', weeks: [10, 11, 12] },
+  { key: 'create', icon: '✂️', label: '숏폼 제작', zh: '短视频创作', blurb: '번역과 자막, 나만의 숏폼 제작, 최종 프로젝트 발표', weeks: [13, 14, 15] },
+];
+
 export const SHORTFORM_WEEKS = [
   {
     week: 1, stage: 1, title: '도우인과 현대 중국어', titleZh: '认识抖音与现代汉语',
