@@ -382,7 +382,7 @@ export function weekData(gid) {
 // 과정의 주차 목록 (gid 포함)
 export function curriculumSummary(courseKey = DEFAULT_COURSE) {
   const c = pickCourse(courseKey);
-  return c.weeks.map((b) => ({ ...b, ...(c.format === 'class' ? OVERRIDE.get(c.offset + b.week) || {} : {}) })).map((w) => ({ ...(c.format === 'class' ? { dueAt: weekMeta(c.offset + w.week).dueAt, published: weekMeta(c.offset + w.week).published, cover: coverOf(c.offset + w.week), keywords: w.keywords || [], caption: w.patterns?.[0]?.[2] || '' } : {}), gid: c.offset + w.week, week: w.week, hsk: w.hsk ?? null, stage: w.stage ?? null, cat: catOf(c, w.week)?.key || null, format: c.format || 'words', title: w.title, titleZh: w.titleZh, goal: w.goal, sample: (w.words || []).slice(0, 3).map((x) => x[0]), mockName: w.mock ? (c.key === 'emcee' ? '멘트 퀴즈' : '모의고사') : null }));
+  return c.weeks.map((b) => ({ ...b, ...(c.format === 'class' ? OVERRIDE.get(c.offset + b.week) || {} : {}) })).map((w) => ({ ...(c.format === 'class' ? { dueAt: weekMeta(c.offset + w.week).dueAt, published: weekMeta(c.offset + w.week).published, cover: coverOf(c.offset + w.week), art: w.art || null, keywords: w.keywords || [], caption: w.patterns?.[0]?.[2] || '' } : {}), gid: c.offset + w.week, week: w.week, hsk: w.hsk ?? null, stage: w.stage ?? null, cat: catOf(c, w.week)?.key || null, format: c.format || 'words', title: w.title, titleZh: w.titleZh, goal: w.goal, sample: (w.words || []).slice(0, 3).map((x) => x[0]), mockName: w.mock ? (c.key === 'emcee' ? '멘트 퀴즈' : '모의고사') : null }));
 }
 
 // 주차 번호(gid)를 과정 안의 주차 번호로

@@ -14,6 +14,10 @@ export function coverHtml(w, { small = false } = {}) {
   if (w.cover?.url) {
     return `<figure class="cover ${small ? 'sm' : ''}"><img src="${esc(w.cover.url)}" alt="${esc(`${w.week}주차 ${w.title}`)}" loading="lazy">${w.cover.source ? `<figcaption class="cover-src">${w.cover.sourceUrl && !small ? `<a href="${esc(w.cover.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(w.cover.source)}</a>` : esc(w.cover.source)}</figcaption>` : ''}</figure>`;
   }
+  // 주차 데이터에 표지 그림(art)이 있으면 그 그림을 쓴다 (취업·미디어 과정)
+  if (w.art) {
+    return `<figure class="cover art ${small ? 'sm' : ''}"><img src="${esc(w.art)}" alt="${esc(`${w.week}주차 ${w.title} 표지`)}" loading="lazy" decoding="async"></figure>`;
+  }
   // 숏폼 과정 1~15주차: 주차별 일러스트 표지 (public/img/weeks/wNN.jpg)
   const n = Number(w.week);
   if (w.format === 'class' && n >= 1 && n <= 15 && (!w.gid || (w.gid > 300 && w.gid <= 315))) {
