@@ -370,7 +370,7 @@ export function registerLms({ route, requireUser, requireAdmin, weekNo }) {
     // 편집 화면에는 문형을 [문형, 설명, 예문, 뜻, 병음] 원래 형식으로 준다
     const current = Object.fromEntries(EDITABLE.map((k) => [k, k === 'patterns' ? (w.patterns || []).map((x) => [x.form, x.explain, x.zh, x.ko, x.py]) : k === 'creator' ? (w.creator || []).map((x) => [x.zh, x.py, x.ko, x.use]) : (w[k] ?? (k === 'caution' ? '' : null))]));
     const videos = await db()`SELECT id, url, title, creator, note, transcript, permission FROM week_videos WHERE week = ${gid} ORDER BY id`;
-    sendJson(res, 200, { gid, week: localWeek(gid), current, base: { title: base.title }, edited: hasOverride(gid), dueAt: w.dueAt, published: w.published, cover: w.cover, weeks: curriculumSummary(DEFAULT_COURSE), videos });
+    sendJson(res, 200, { gid, week: localWeek(gid), current, base: { title: base.title }, edited: hasOverride(gid), dueAt: w.dueAt, published: w.published, cover: w.cover, art: w.art || null, weeks: curriculumSummary(DEFAULT_COURSE), videos });
   });
 
   route('PUT', '/api/admin/content/:week', async (req, res, { p, body }) => {
