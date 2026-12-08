@@ -26,9 +26,6 @@ export const MEDIA_WEEKS = [
   // ---------------- 광고 중국어 (1~3주) ----------------
   {
     week: 1, stage: 1, title: '광고 슬로건의 언어', titleZh: '广告语的语言',
-    // 주차 표지 그림(public/img/media)과 학습 목표 안내 영상(직접 만든 AI 영상, public/media)
-    art: '/img/media/w01.jpg',
-    intro: { src: '/media/media-w01-intro.mp4', poster: '/media/media-w01-intro.jpg', title: '1주차 학습 목표 안내' },
     goal: '광고 슬로건의 짧고 리듬 있는 표현 방식을 이해하고 직접 만들어 본다.',
     goals: ['광고 슬로건에 자주 쓰는 사자성어형 표현과 대구를 이해한다.', '제품의 특징을 짧은 문구로 압축하는 법을 익힌다.', '한중 광고 문구의 표현 차이를 비교한다.'],
     videos: ['슬로건 구조 분석(네 글자·대구)', '가상 제품 슬로건 만들기', '한국어 광고 문구 중국어로 옮기기'],
@@ -707,3 +704,15 @@ export const MEDIA_WEEKS = [
     ],
   },
 ];
+
+// 학습 목표 카드 그림: 왼쪽은 15주 로드맵(모든 주차 공통), 오른쪽은 주차별 일러스트 (public/img/media)
+for (const w of MEDIA_WEEKS) {
+  w.lead = '/img/media/roadmap.jpg';
+  w.art = `/img/media/w${String(w.week).padStart(2, '0')}.jpg`;
+}
+
+// 로그인 전 맛보기(첫 소개)에서는 숏폼 중국어처럼 일러스트 + 학습 목표 안내 영상을 보여 준다
+MEDIA_WEEKS[0].preview = {
+  art: '/img/media/w01-intro.jpg',
+  intro: { src: '/media/media-w01-intro.mp4', poster: '/media/media-w01-intro.jpg', title: '1주차 학습 목표 안내' },
+};
