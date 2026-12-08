@@ -218,6 +218,18 @@ export async function renderCourse(app) {
   const ck = curCourse();
   if (ck !== 'shortform') {
     const dd = await get(`/api/dashboard?course=${encodeURIComponent(ck)}`);
+    // 취업·미디어 중국어도 숏폼 중국어처럼 15주 주차 카드(주차별 일러스트)로 보여 준다
+    if (!dd.notReady && dd.course?.format === 'class') {
+      app.innerHTML = `<div class="page course-page">
+        <div class="page-head"><div>
+          <div class="ai-label">15주 과정</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:2px"><h1 style="margin:0">${esc(dd.course.name)}</h1><span class="zh" style="font-size:20px;color:var(--accent)">${esc(dd.course.nameZh || '')}</span></div>
+          ${dd.course.desc ? `<p>${esc(dd.course.desc)}</p>` : ''}
+        </div></div>
+        ${weekCards(dd.weeks, dd.current.gid)}
+      </div>`;
+      return;
+    }
     if (!dd.notReady && hasHub(dd.course)) return renderHub(app, dd.course, { weeks: dd.weeks, picker: coursePicker(dd.courses, dd.course.key), signedIn: true, current: dd.current });
   }
   const [d, ci] = await Promise.all([get('/api/dashboard?course=shortform'), get('/api/course-info')]);
