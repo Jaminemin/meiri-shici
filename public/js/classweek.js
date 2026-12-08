@@ -80,7 +80,9 @@ export function taskBlock(W, level) {
 }
 
 // 수업 안내를 세 덩어리로 나눈다: 학습 목표 · 크리에이터 표현 · 수업 흐름 (맛보기와 학습 화면이 같이 쓴다)
-export function classParts(W, videos) {
+// preview: 로그인 전 맛보기 화면. 주차에 맛보기용 그림·영상(W.preview)이 있으면 그것을 쓴다
+export function classParts(W, videos, { preview = false } = {}) {
+  if (preview && W.preview) W = { ...W, art: W.preview.art, intro: W.preview.intro, lead: null };
   const goal = `<div class="card cw-goal-card">
       <div class="cw-goal-head"><span class="ai-label">학습 목표</span><span class="zh cw-goal-zh">${esc(W.titleZh)}</span></div>
       <div class="cw-media ${W.intro?.src || W.lead ? 'two' : ''} ${W.lead ? 'lead' : ''}">

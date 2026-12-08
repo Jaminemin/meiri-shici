@@ -584,3 +584,9 @@ for (const w of JOB_WEEKS) {
   w.lead = '/img/job/roadmap.jpg';
   w.art = `/img/job/w${String(w.week).padStart(2, '0')}.jpg`;
 }
+
+// 로그인 전 맛보기(첫 소개)에서는 숏폼 중국어처럼 일러스트 + 학습 목표 안내 영상을 보여 준다
+JOB_WEEKS[0].preview = {
+  art: '/img/job/w01-intro.jpg',
+  intro: { src: '/media/job-w01-intro.mp4', poster: '/media/job-w01-intro.jpg', title: '1주차 학습 목표 안내' },
+};

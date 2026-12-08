@@ -112,7 +112,7 @@ function previewClass(app, d) {
   const W = d.week;
   const nW = (W.words || []).length;
   const nS = (W.examples || []).length;
-  const P = classParts(W, d.videos);
+  const P = classParts(W, d.videos, { preview: true });
   const items = [
     { key: 'goal', icon: '🎯', label: '학습 목표', sub: `${W.week}주차`, real: true },
     { key: 'plan', icon: '🕒', label: '수업 내용 확인', sub: '180분 시간표', real: true },
