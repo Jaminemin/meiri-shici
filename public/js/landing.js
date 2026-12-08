@@ -30,7 +30,8 @@ export async function renderLanding(app, { browse = false } = {}) {
   }
   const signedIn = Boolean(u);
   document.body.classList.add('on-landing');
-  const levelHref = (c) => (signedIn ? `#/home/${c.key}` : `#/preview/${c.key}`);
+  // 로그인 전에는 과목 버튼을 누르면 어느 과목이든 1주차 맛보기(학습 목표 화면)로 바로 들어간다
+  const levelHref = (c) => (signedIn ? `#/home/${c.key}` : `#/preview/${c.key}/1`);
   app.innerHTML = `
   <section class="gate-full">
     <div class="gate-slides" aria-hidden="true">

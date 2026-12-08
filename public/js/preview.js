@@ -127,7 +127,8 @@ function previewClass(app, d) {
     <div class="page-head">
       <div><div class="cw-stage">${esc(stageLabel(W))}</div>
         <h1 style="margin-top:4px">맛보기 · ${W.week}주차 ${esc(W.title)} <span class="zh" style="color:var(--accent)">${esc(W.titleZh)}</span></h1>
-        <p>🎯 ${esc(W.goal)}</p></div>
+        <p>🎯 ${esc(W.goal)}</p>
+        ${d.course?.cats?.length ? `<a href="#/preview/${esc(d.course.key)}" class="muted" style="font-size:14px">📚 ${esc(d.course.name)} 카테고리별 주차 보기 →</a>` : ''}</div>
     </div>
     <div class="rail-shell">
       ${railHtml({ title: `${W.week}주차 맛보기`, sub: W.titleZh, items, active: 'goal', track: false, foot })}
