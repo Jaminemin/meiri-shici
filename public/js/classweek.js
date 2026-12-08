@@ -86,7 +86,7 @@ export function classParts(W, videos, { preview = false } = {}) {
   const goal = `<div class="card cw-goal-card">
       <div class="cw-goal-head"><span class="ai-label">학습 목표</span><span class="zh cw-goal-zh">${esc(W.titleZh)}</span></div>
       <div class="cw-media ${W.intro?.src || W.lead ? 'two' : ''} ${W.lead ? 'lead' : ''}">
-        ${W.lead ? `<figure class="cover art"><img src="${esc(W.lead)}" alt="${esc(`${({ job: '취업 중국어', media: '미디어 중국어' })[W.course] || ''} 15주 로드맵`.trim())}" loading="lazy" decoding="async"></figure>` : ''}
+        ${W.lead ? `<figure class="cover art"><img src="${esc(W.lead)}" alt="${esc(`${({ shortform: '숏폼 중국어', job: '취업 중국어', media: '미디어 중국어' })[W.course] || ''} 15주 로드맵`.trim())}" loading="lazy" decoding="async"></figure>` : ''}
         ${coverHtml({ ...W, caption: W.patterns?.[0]?.zh || W.titleZh })}
         ${!W.lead && W.intro?.src ? `<video class="cw-intro" controls playsinline preload="metadata" poster="${esc(W.intro.poster || '')}" aria-label="${esc(W.intro.title || '학습 목표 안내 영상')}"><source src="${esc(W.intro.src)}" type="video/mp4"></video>` : ''}
       </div>

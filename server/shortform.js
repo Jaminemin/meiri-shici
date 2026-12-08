@@ -72,11 +72,11 @@ const LUNCH = ['80~90분', '휴식'];
 
 // 카테고리 5개 × 3주 (취업·미디어 중국어와 같은 형식으로 주차를 묶어 보여 준다)
 export const SHORTFORM_CATS = [
-  { key: 'daily', icon: '🎥', label: '일상 숏폼', zh: '日常短视频', blurb: '도우인 입문, 브이로그, 먹방과 음식 리뷰', weeks: [1, 2, 3] },
-  { key: 'life', icon: '🛍️', label: '생활과 현장', zh: '生活与街头', blurb: '쇼핑과 소비, 여행과 현지 생활, 길거리 인터뷰', weeks: [4, 5, 6] },
-  { key: 'people', icon: '💬', label: '감정과 직장', zh: '情感与职场', blurb: '감정과 인간관계, 중간 종합평가, 직장과 비즈니스', weeks: [7, 8, 9] },
-  { key: 'society', icon: '🌐', label: '인터넷과 사회', zh: '网络与社会', blurb: '인터넷 유행어와 밈, 청년문화, 사회 이슈와 의견 표현', weeks: [10, 11, 12] },
-  { key: 'create', icon: '✂️', label: '숏폼 제작', zh: '短视频创作', blurb: '번역과 자막, 나만의 숏폼 제작, 최종 프로젝트 발표', weeks: [13, 14, 15] },
+  { key: 'daily', icon: '🎥', label: '일상과 미디어 입문', zh: '日常短视频', blurb: '도우인 입문, 브이로그, 먹방과 음식 리뷰', weeks: [1, 2, 3] },
+  { key: 'life', icon: '🛍️', label: '실생활과 현지 소통', zh: '生活与街头', blurb: '쇼핑과 소비, 여행과 현지 생활, 길거리 인터뷰', weeks: [4, 5, 6] },
+  { key: 'people', icon: '💬', label: '감정·인간관계와 중간평가', zh: '情感与职场', blurb: '감정과 인간관계, 중간 종합평가, 직장과 비즈니스', weeks: [7, 8, 9] },
+  { key: 'society', icon: '🌐', label: '트렌드와 사회 이슈', zh: '网络与社会', blurb: '인터넷 유행어와 밈, 청년문화, 사회 이슈와 의견 표현', weeks: [10, 11, 12] },
+  { key: 'create', icon: '✂️', label: '숏폼 제작과 최종 발표', zh: '短视频创作', blurb: '번역과 자막, 나만의 숏폼 제작, 최종 프로젝트 발표', weeks: [13, 14, 15] },
 ];
 
 export const SHORTFORM_WEEKS = [
@@ -568,3 +568,11 @@ export const CONVO = [
   { week: 11, role: '중국 대학생', situation: '한중 청년문화와 소비 습관 비교하기', opener: '你们韩国的年轻人周末一般喜欢做什么？' },
   { week: 12, role: '토론 상대', situation: '사회 이슈에 대해 의견 주고받기', opener: '你觉得短视频对年轻人的影响是好的还是坏的？为什么？' },
 ];
+
+// 학습 목표 카드 그림: 왼쪽은 15주 로드맵(모든 주차 공통), 오른쪽은 주차별 일러스트 (public/img/weeks)
+// 로그인 전 맛보기(첫 소개)에서는 지금처럼 주차 일러스트 + 학습 목표 안내 영상을 보여 준다
+for (const w of SHORTFORM_WEEKS) {
+  w.lead = '/img/weeks/roadmap.jpg';
+  w.art = `/img/weeks/w${String(w.week).padStart(2, '0')}.jpg`;
+  if (w.intro) w.preview = { art: w.art, intro: w.intro };
+}
