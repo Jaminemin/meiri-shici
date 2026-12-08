@@ -76,6 +76,10 @@ export function bindWeekList(root, weeks, currentGid) {
   if (!fitBound) { fitBound = true; window.addEventListener('resize', fitWeekSide); }
   root.querySelectorAll('.wl-item').forEach((btn) =>
     btn.addEventListener('click', () => {
+      // 다른 주차를 누르면 그 주차 화면(수업 안내 · 주차 일러스트)으로 바로 넘어간다
+      // (이미 그 주차 화면이면 아래 메뉴만 접고 편다)
+      const gid = Number(btn.dataset.gid);
+      if (!new RegExp(`^#/week/${gid}(/|$)`).test(location.hash)) { location.hash = `#/week/${gid}`; return; }
       root.querySelectorAll('.wl-group').forEach((g) => {
         const on = g === btn.closest('.wl-group') && !g.classList.contains('open');
         g.classList.toggle('open', on);
